@@ -388,10 +388,10 @@ fn draw_account_tab(
             auth_flow.is_polling = false;
         }
     } else {
-        ui.label(egui::RichText::new("VERTEXIA Account").strong().size(13.0));
+        ui.label(egui::RichText::new("WEMPOTEXIA Account").strong().size(13.0));
         ui.label(muted("Login to save your game and publish it to the website."));
         ui.add_space(4.0);
-        if ui.button("Login to VERTEXIA").clicked() {
+        if ui.button("Login to WEMPOTEXIA").clicked() {
             if let Err(e) = crate::studio::auth::start_studio_auth_flow(auth_flow) {
                 auth_flow.error = Some(e);
             }

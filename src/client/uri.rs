@@ -1,7 +1,7 @@
 use std::net::IpAddr;
 
-pub const CLIENT_URI_SCHEME: &str = "vertexia-client";
-pub const CLIENT_URI_FALLBACK_SCHEME: &str = "vertexia";
+pub const CLIENT_URI_SCHEME: &str = "wempotexia-client";
+pub const CLIENT_URI_FALLBACK_SCHEME: &str = "wempotexia";
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct ClientJoinInfo {
@@ -62,7 +62,7 @@ pub fn register_client_uri_scheme() -> Result<(), String> {
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     let exe_str = exe.display().to_string();
     let ps_script = format!(
-        "$p='HKCU:\\Software\\Classes\\vertexia-client'; if(!(Test-Path $p)){{New-Item -Path $p -Force | Out-Null}}; Set-ItemProperty -Path $p -Name '(Default)' -Value 'URL:VERTEXIA Client'; Set-ItemProperty -Path $p -Name 'URL Protocol' -Value ''; $c=\"$p\\shell\\open\\command\"; if(!(Test-Path $c)){{New-Item -Path $c -Force | Out-Null}}; Set-ItemProperty -Path $c -Name '(Default)' -Value '\"{exe_str}\" \"%1\"'",
+        "$p='HKCU:\\Software\\Classes\\wempotexia-client'; if(!(Test-Path $p)){{New-Item -Path $p -Force | Out-Null}}; Set-ItemProperty -Path $p -Name '(Default)' -Value 'URL:WEMPOTEXIA Client'; Set-ItemProperty -Path $p -Name 'URL Protocol' -Value ''; $c=\"$p\\shell\\open\\command\"; if(!(Test-Path $c)){{New-Item -Path $c -Force | Out-Null}}; Set-ItemProperty -Path $c -Name '(Default)' -Value '\"{exe_str}\" \"%1\"'",
     );
     let _ = Command::new("powershell")
         .args(["-NoProfile", "-Command", &ps_script])
@@ -140,7 +140,7 @@ mod tests {
     #[test]
     fn parses_client_play_uri() {
         let info = parse_client_join_uri(
-            "vertexia-client://play?ip=127.0.0.1&port=5000&ukey=abc123",
+            "wempotexia-client://play?ip=127.0.0.1&port=5000&ukey=abc123",
         )
         .unwrap();
         assert_eq!(info.ip.to_string(), "127.0.0.1");
@@ -151,7 +151,7 @@ mod tests {
     #[test]
     fn parses_quoted_uri_from_registry() {
         let info = parse_client_join_uri(
-            "\"vertexia-client://play?ip=127.0.0.1&port=5000&ukey=abc123\"",
+            "\"wempotexia-client://play?ip=127.0.0.1&port=5000&ukey=abc123\"",
         )
         .unwrap();
         assert_eq!(info.port, 5000);
@@ -160,7 +160,7 @@ mod tests {
 
     #[test]
     fn accepts_join_action_and_fallback_scheme() {
-        let info = parse_client_join_uri("vertexia://join?ip=10.0.0.2&port=6000&ukey=k1")
+        let info = parse_client_join_uri("wempotexia://join?ip=10.0.0.2&port=6000&ukey=k1")
             .unwrap();
         assert_eq!(info.ip.to_string(), "10.0.0.2");
         assert_eq!(info.port, 6000);
@@ -168,23 +168,23 @@ mod tests {
 
     #[test]
     fn rejects_studio_auth_uris() {
-        assert!(parse_client_join_uri("vertexia-studio://auth?code=abc&state=xyz").is_none());
-        assert!(parse_client_join_uri("vertexia://auth?code=abc").is_none());
-        assert!(parse_client_join_uri("vertexia-client://auth?code=abc").is_none());
+        assert!(parse_client_join_uri("wempotexia-studio://auth?code=abc&state=xyz").is_none());
+        assert!(parse_client_join_uri("wempotexia://auth?code=abc").is_none());
+        assert!(parse_client_join_uri("wempotexia-client://auth?code=abc").is_none());
     }
 
     #[test]
     fn rejects_incomplete_uris() {
-        assert!(parse_client_join_uri("vertexia-client://play?ip=127.0.0.1&port=5000").is_none());
+        assert!(parse_client_join_uri("wempotexia-client://play?ip=127.0.0.1&port=5000").is_none());
         assert!(
-            parse_client_join_uri("vertexia-client://play?port=5000&ukey=k").is_none()
+            parse_client_join_uri("wempotexia-client://play?port=5000&ukey=k").is_none()
         );
         assert!(
-            parse_client_join_uri("vertexia-client://play?ip=999.1.1.1&port=5000&ukey=k")
+            parse_client_join_uri("wempotexia-client://play?ip=999.1.1.1&port=5000&ukey=k")
                 .is_none()
         );
         assert!(
-            parse_client_join_uri("vertexia-client://play?ip=127.0.0.1&port=abc&ukey=k")
+            parse_client_join_uri("wempotexia-client://play?ip=127.0.0.1&port=abc&ukey=k")
                 .is_none()
         );
         assert!(parse_client_join_uri("https://example.com/play").is_none());
@@ -194,7 +194,7 @@ mod tests {
     fn extracts_join_from_arg_list() {
         let args = vec![
             "RaveEngineClient.exe".to_string(),
-            "vertexia-client://play?ip=127.0.0.1&port=5001&ukey=k2".to_string(),
+            "wempotexia-client://play?ip=127.0.0.1&port=5001&ukey=k2".to_string(),
         ];
         let info = extract_client_join_from_args(&args).unwrap();
         assert_eq!(info.port, 5001);

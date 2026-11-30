@@ -57,7 +57,7 @@ pub fn draw_onboarding(
     #[allow(deprecated)]
     let center = ctx.available_rect().center();
 
-    egui::Window::new("Welcome to VERTEXIA")
+    egui::Window::new("Welcome to WEMPOTEXIA")
         .pivot(egui::Align2::CENTER_CENTER)
         .fixed_pos(center)
         .resizable(false)
@@ -76,7 +76,7 @@ pub fn draw_onboarding(
                     ui.vertical_centered(|ui| {
                         ui.label(egui::RichText::new("Welcome!").size(28.0).strong());
                         ui.add_space(8.0);
-                        ui.label(egui::RichText::new("Welcome to the VERTEXIA studio. Pick a template to start off, or start with an empty place.")
+                        ui.label(egui::RichText::new("Welcome to the WEMPOTEXIA studio. Pick a template to start off, or start with an empty place.")
                             .size(14.0));
                     });
                     ui.add_space(24.0);
@@ -335,7 +335,7 @@ pub fn draw_onboarding(
                 }
                 crate::studio::tools::OnboardingState::Login => {
                     ui.vertical_centered(|ui| {
-                        ui.label(egui::RichText::new("Login to VERTEXIA!").size(28.0).strong());
+                        ui.label(egui::RichText::new("Login to WEMPOTEXIA!").size(28.0).strong());
                         ui.add_space(8.0);
                         ui.label(egui::RichText::new("To save your game and publish it to the website, you will need to login with your account")
                             .size(14.0));
@@ -442,7 +442,7 @@ pub fn draw_onboarding(
 
                                 ui.add(
                                     egui::Button::new(
-                                        egui::RichText::new("Login to VERTEXIA ↗")
+                                        egui::RichText::new("Login to WEMPOTEXIA ↗")
                                             .size(16.0)
                                             .strong()
                                     )

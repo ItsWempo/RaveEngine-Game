@@ -26,18 +26,18 @@ pub fn auth_file_candidates() -> Vec<PathBuf> {
     let mut candidates = Vec::new();
     if let Ok(exe) = std::env::current_exe() {
         if let Some(dir) = exe.parent() {
-            candidates.push(dir.join("vertexia_studio_auth.json"));
+            candidates.push(dir.join("wempotexia_studio_auth.json"));
         }
     }
     if let Ok(dir) = std::env::current_dir() {
-        candidates.push(dir.join("vertexia_studio_auth.json"));
+        candidates.push(dir.join("wempotexia_studio_auth.json"));
     }
     if let Ok(appdata) = std::env::var("APPDATA") {
-        candidates.push(PathBuf::from(appdata).join("VERTEXIA").join("studio_auth.json"));
+        candidates.push(PathBuf::from(appdata).join("WEMPOTEXIA").join("studio_auth.json"));
     }
     if let Ok(home) = std::env::var("HOME") {
-        candidates.push(PathBuf::from(home.clone()).join(".vertexia").join("studio_auth.json"));
-        candidates.push(PathBuf::from(home).join(".config").join("vertexia").join("studio_auth.json"));
+        candidates.push(PathBuf::from(home.clone()).join(".wempotexia").join("studio_auth.json"));
+        candidates.push(PathBuf::from(home).join(".config").join("wempotexia").join("studio_auth.json"));
     }
     candidates
 }
@@ -45,13 +45,13 @@ pub fn auth_file_candidates() -> Vec<PathBuf> {
 pub fn auth_file_path() -> PathBuf {
     if let Ok(exe) = std::env::current_exe() {
         if let Some(dir) = exe.parent() {
-            return dir.join("vertexia_studio_auth.json");
+            return dir.join("wempotexia_studio_auth.json");
         }
     }
     auth_file_candidates()
         .into_iter()
         .next()
-        .unwrap_or_else(|| PathBuf::from("vertexia_studio_auth.json"))
+        .unwrap_or_else(|| PathBuf::from("wempotexia_studio_auth.json"))
 }
 
 pub fn load_studio_credentials() -> Option<StoredCredentials> {
@@ -157,7 +157,7 @@ fn url_decode(s: &str) -> String {
 pub fn try_extract_code_from_args() -> Option<(String, String)> {
     for arg in std::env::args().skip(1) {
         let lower = arg.to_lowercase();
-        if lower.starts_with("vertexia-studio://") || lower.starts_with("vertexia://") {
+        if lower.starts_with("wempotexia-studio://") || lower.starts_with("wempotexia://") {
             if let Some(q) = arg.split('?').nth(1) {
                 let code = parse_query_param(q, "code");
                 let state = parse_query_param(q, "state").unwrap_or_default();
@@ -168,7 +168,7 @@ pub fn try_extract_code_from_args() -> Option<(String, String)> {
                 }
             }
         }
-        if arg.contains("code=") && (arg.starts_with("http://") || arg.starts_with("vertexia")) {
+        if arg.contains("code=") && (arg.starts_with("http://") || arg.starts_with("wempotexia")) {
             if let Some(q) = arg.split('?').nth(1) {
                 if let Some(c) = parse_query_param(q, "code") {
                     let state = parse_query_param(q, "state").unwrap_or_default();
@@ -239,7 +239,7 @@ impl StudioAuthStore {
 
 
 pub const LOGIN_REQUIRED_TOOLTIP: &str =
-    "This element cannot be inserted or updated because you are not logged in into VERTEXIA."; //String!
+    "This element cannot be inserted or updated because you are not logged in into WEMPTOEXIA."; //String!
 
 pub fn init_studio_auth(mut store: ResMut<StudioAuthStore>, mut flow: ResMut<StudioAuthFlow>) {
     let creds = load_studio_credentials();
@@ -269,7 +269,7 @@ fn try_register_uri_scheme() -> Result<(), String> {
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
     let exe_str = exe.display().to_string();
     let ps_script = format!(
-        "$p='HKCU:\\Software\\Classes\\vertexia-studio'; if(!(Test-Path $p)){{New-Item -Path $p -Force | Out-Null}}; Set-ItemProperty -Path $p -Name '(Default)' -Value 'URL:VERTEXIA Studio'; Set-ItemProperty -Path $p -Name 'URL Protocol' -Value ''; $c=\"$p\\shell\\open\\command\"; if(!(Test-Path $c)){{New-Item -Path $c -Force | Out-Null}}; Set-ItemProperty -Path $c -Name '(Default)' -Value '\"{exe_str}\" \"%1\"'; $p2='HKCU:\\Software\\Classes\\vertexia'; if(!(Test-Path $p2)){{New-Item -Path $p2 -Force | Out-Null}}; Set-ItemProperty -Path $p2 -Name '(Default)' -Value 'URL:VERTEXIA'; Set-ItemProperty -Path $p2 -Name 'URL Protocol' -Value ''; $c2=\"$p2\\shell\\open\\command\"; if(!(Test-Path $c2)){{New-Item -Path $c2 -Force | Out-Null}}; Set-ItemProperty -Path $c2 -Name '(Default)' -Value '\"{exe_str}\" \"%1\"'",
+        "$p='HKCU:\\Software\\Classes\\wempotexia-studio'; if(!(Test-Path $p)){{New-Item -Path $p -Force | Out-Null}}; Set-ItemProperty -Path $p -Name '(Default)' -Value 'URL:WEMPOTEXIA Studio'; Set-ItemProperty -Path $p -Name 'URL Protocol' -Value ''; $c=\"$p\\shell\\open\\command\"; if(!(Test-Path $c)){{New-Item -Path $c -Force | Out-Null}}; Set-ItemProperty -Path $c -Name '(Default)' -Value '\"{exe_str}\" \"%1\"'; $p2='HKCU:\\Software\\Classes\\wempotexia'; if(!(Test-Path $p2)){{New-Item -Path $p2 -Force | Out-Null}}; Set-ItemProperty -Path $p2 -Name '(Default)' -Value 'URL:WEMPOTEXIA'; Set-ItemProperty -Path $p2 -Name 'URL Protocol' -Value ''; $c2=\"$p2\\shell\\open\\command\"; if(!(Test-Path $c2)){{New-Item -Path $c2 -Force | Out-Null}}; Set-ItemProperty -Path $c2 -Name '(Default)' -Value '\"{exe_str}\" \"%1\"'",
     );
     let _ = Command::new("powershell")
         .args(["-NoProfile", "-Command", &ps_script])
@@ -295,7 +295,7 @@ pub fn start_studio_auth_flow(flow: &mut StudioAuthFlow) -> Result<(), String> {
         }
         Err(e) => {
             bevy::log::warn!("Local callback bind failed ({e}), falling back to URI scheme");
-            redirect_uri = "vertexia-studio://auth".to_string();
+            redirect_uri = "wempotexia-studio://auth".to_string();
             let tx2 = tx.clone();
             let state2 = expected_state.clone();
             let base2 = base.clone();
@@ -495,7 +495,7 @@ fn run_local_callback_server(listener: TcpListener, expected_state: String, tx: 
                         break;
                     }
                     if let Some(creds) = polled_creds.clone() {
-                        let html = format!("<html><head><meta charset=\"utf-8\"><title>VERTEXIA Studio</title></head><body style=\"font-family:sans-serif;text-align:center;padding:40px;background:#f5f5f8;\"><div style=\"max-width:480px;margin:0 auto;background:#fff;padding:32px;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.08);\"><h2 style=\"color:#7423CB;margin:0 0 12px;\">Successfully authorized!</h2><p style=\"color:#444;\">You are now logged in as <b>{}</b>. You may close this window and return to VERTEXIA Studio.</p><p style=\"margin-top:20px;\"><a href=\"#\" onclick=\"window.close();return false;\" style=\"display:inline-block;background:#7423CB;color:#fff;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:700;\">Close window</a></p><script>setTimeout(function(){{try{{window.close()}}catch(e){{}}}},1200);</script></div></body></html>", creds.username);
+                        let html = format!("<html><head><meta charset=\"utf-8\"><title>WEMPOTEXIA Studio</title></head><body style=\"font-family:sans-serif;text-align:center;padding:40px;background:#f5f5f8;\"><div style=\"max-width:480px;margin:0 auto;background:#fff;padding:32px;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.08);\"><h2 style=\"color:#7423CB;margin:0 0 12px;\">Successfully authorized!</h2><p style=\"color:#444;\">You are now logged in as <b>{}</b>. You may close this window and return to WEMPOTEXIA Studio.</p><p style=\"margin-top:20px;\"><a href=\"#\" onclick=\"window.close();return false;\" style=\"display:inline-block;background:#7423CB;color:#fff;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:700;\">Close window</a></p><script>setTimeout(function(){{try{{window.close()}}catch(e){{}}}},1200);</script></div></body></html>", creds.username);
                         let resp = format!("HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nAccess-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\r\nAccess-Control-Allow-Headers: *\r\nConnection: close\r\n\r\n{}", html.as_bytes().len(), html);
                         let _ = stream.write_all(resp.as_bytes());
                         let _ = stream.flush();
@@ -523,7 +523,7 @@ fn run_local_callback_server(listener: TcpListener, expected_state: String, tx: 
 
                     match result {
                         Ok(creds) => {
-                            let html = format!("<html><head><meta charset=\"utf-8\"><title>VERTEXIA Studio</title></head><body style=\"font-family:sans-serif;text-align:center;padding:40px;background:#f5f5f8;\"><div style=\"max-width:480px;margin:0 auto;background:#fff;padding:32px;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.08);\"><h2 style=\"color:#7423CB;margin:0 0 12px;\">Successfully authorized!</h2><p style=\"color:#444;\">You are now logged in as <b>{}</b>. You may close this window and return to VERTEXIA Studio.</p><p style=\"margin-top:20px;\"><a href=\"#\" onclick=\"window.close();return false;\" style=\"display:inline-block;background:#7423CB;color:#fff;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:700;\">Close window</a></p><script>setTimeout(function(){{try{{window.close()}}catch(e){{}}}},1200);</script></div></body></html>", creds.username);
+                            let html = format!("<html><head><meta charset=\"utf-8\"><title>WEMPOTEXIA Studio</title></head><body style=\"font-family:sans-serif;text-align:center;padding:40px;background:#f5f5f8;\"><div style=\"max-width:480px;margin:0 auto;background:#fff;padding:32px;border-radius:12px;box-shadow:0 4px 24px rgba(0,0,0,0.08);\"><h2 style=\"color:#7423CB;margin:0 0 12px;\">Successfully authorized!</h2><p style=\"color:#444;\">You are now logged in as <b>{}</b>. You may close this window and return to WEMPOTEXIA Studio.</p><p style=\"margin-top:20px;\"><a href=\"#\" onclick=\"window.close();return false;\" style=\"display:inline-block;background:#7423CB;color:#fff;padding:10px 22px;border-radius:6px;text-decoration:none;font-weight:700;\">Close window</a></p><script>setTimeout(function(){{try{{window.close()}}catch(e){{}}}},1200);</script></div></body></html>", creds.username);
                             let resp = format!("HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\nContent-Length: {}\r\nAccess-Control-Allow-Origin: *\r\nAccess-Control-Allow-Methods: GET, POST, OPTIONS\r\nAccess-Control-Allow-Headers: *\r\nConnection: close\r\n\r\n{}", html.as_bytes().len(), html);
                             let _ = stream.write_all(resp.as_bytes());
                             let _ = stream.flush();

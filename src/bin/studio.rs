@@ -16,7 +16,7 @@ mod desktop_studio {
                     std::env::set_var("VERTIGO_NO_CLOUDS", "1");
                 }
             }
-            if lower.starts_with("vertexia-studio://") || lower.starts_with("vertexia://") {
+            if lower.starts_with("wempotexia-studio://") || lower.starts_with("wempotexia://") {
                 if let Some(q) = arg.split('?').nth(1) {
                     let mut code_opt: Option<String> = None;
                     for pair in q.split('&') {
@@ -38,7 +38,7 @@ mod desktop_studio {
                                                 if let (Some(username), Some(ukey), Some(uid)) = (v.get("username").and_then(|x| x.as_str()), v.get("ukey").and_then(|x| x.as_str()), v.get("uid").and_then(|x| x.as_i64())) {
                                                     let creds = RaveEngineLib::studio::auth::StoredCredentials { username: username.to_string(), uid: uid as i32, ukey: ukey.to_string() };
                                                     let _ = RaveEngineLib::studio::auth::save_studio_credentials(&creds);
-                                                    println!("VERTEXIA Studio authenticated as {username} (uid {uid}) via URI");
+                                                    println!("WEMPOTEXIA Studio authenticated as {username} (uid {uid}) via URI");
                                                     std::process::exit(0);
                                                 }
                                             }
